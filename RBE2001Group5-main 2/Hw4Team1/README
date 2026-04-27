@@ -1,0 +1,15 @@
+# RBE2001 Hw 4
+
+Team members: Clayton M, Andrew M
+
+## Q1.Create the following state machine
+
+- Move forward with the setMotorEfforts (int leftEffort, int rightEffort) command. Both wheels should spin at the same rate.
+- When the button LEFT is pressed the robot should spin in place, to the left, for 2000 ms in a NON-BLOCKING CODE.
+- When the button RIGHT is pressed it should do the same thing, but to the right.
+- Every ONE SECOND the LED lights should change state between ON and OFF.
+- Every 500 ms your Romi should send a command through Serial to your laptop, with the words “Running...” on it.
+
+The purpose of this HW4 is to setup the stage for your Final Demonstration (knowledge of non-blocking codes, IR signals and changes of motor directions)
+
+Submission: You can submit a PDF file with the code in question (Copy the code from Arduino/Visual Studio and save it as a PDF)

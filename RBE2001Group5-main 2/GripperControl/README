@@ -1,0 +1,47 @@
+# GripperControl
+
+WPI RBE2001 Team 5
+
+## Usage
+
+requires ```gripper.c, gripper.h, fifo.c, and fifo.h```
+
+```gripper.c / gripper.h```: Main gripper library
+
+```fifo.c / fifo.h```: FIFO(First in first out) helper library
+
+Example usage:
+
+```cpp
+    #include "gripper.h"
+    #include "fifo.h"
+
+    const int SERVO_PIN = 5;
+    const int POT_PIN = 18; // pin A0
+
+    Gripper gripper(POT_PIN, SERVO_PIN);
+
+    void setup(){
+        gripper.init(); //Initialize the gripper
+        gripper.home(); //Home the gripper to allow further functionality
+    }
+
+    void loop(){
+        if (some condition){
+            gripper.goToPosition(30); //Will move to 30% open position regardless of stalling
+        }
+
+        if(some condition){
+            gripper.closeOnObject(); // Close on the solar pannel or return to initial position if the gripper stalls
+        }
+
+        if(some condition){
+            gripper.setEffort(50); // run the gripper forwards at 50% power
+
+            delay(5000);
+
+            gripper.setEffort(-100); // run the gripper backwards at 100% power
+        }
+    }
+
+```
